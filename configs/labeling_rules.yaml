@@ -1,0 +1,48 @@
+# Thứ tự đánh giá luật gán nhãn tự động cho dữ liệu lịch sử Git (Pre-CI)
+version: "1.0"
+
+file_patterns:
+  dependency_and_config:
+    - "pom.xml"
+    - "build.gradle"
+    - "build.gradle.kts"
+    - "package.json"
+    - "package-lock.json"
+    - "requirements.txt"
+    - "pyproject.toml"
+    - "Dockerfile"
+    - "docker-compose.yml"
+    - ".yml"
+    - ".yaml"
+    - ".json"
+    - ".env"
+
+syntax_indicators:
+  # Các mẫu dòng chỉ liên quan đến import, chú thích hoặc khoảng trắng
+  import_prefixes:
+    - "import "
+    - "from "
+    - "using "
+    - "#include"
+  comment_prefixes:
+    - "//"
+    - "#"
+    - "/*"
+    - "*"
+
+semantic_risk_keywords:
+  # Từ khóa trong commit message báo hiệu thay đổi cấu trúc/hàm dùng chung
+  commit_triggers:
+    - "refactor"
+    - "rename"
+    - "signature"
+    - "breaking"
+    - "interface"
+    - "schema"
+    - "migration"
+
+default_triage_mapping:
+  CLEAN_PASS: "AUTO_MERGE_CI"
+  SYNTAX_FORMAT_CONFLICT: "AUTO_RESOLVE_BOT"
+  DEPENDENCY_CONFIG_CONFLICT: "AI_CONFIG_AGENT"
+  LOGIC_SEMANTIC_CONFLICT: "SENIOR_DEV_REVIEW"
