@@ -9,7 +9,7 @@ tags:
   - lightGBM
 created: 09/12/2026
 ---
-# RESEARCHING AND IMPLEMENTING MACHINE LEARNING ALGORITHM IN CLASSIFY AND PREDICT GIT CONFLICT IN CI/CD ENVIRONTMENT
+# Researching and Implementing Machine Learning Algorithms to Classify and Predict Git Conflicts in CI/CD Environments
 --- 
 
 # Personal Info:
